@@ -15,6 +15,7 @@ resource "aws_vpc" "dev" {
 resource "aws_subnet" "dev" {
   vpc_id     = aws_vpc.dev.id
   cidr_block = "10.0.1.0/24"
+  availability_zone = "ap-south-1a"
   tags       = merge(local.common_tags, { Name = "dev-subnet" })
 }
 
